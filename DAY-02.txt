@@ -1,0 +1,313 @@
+                                                     DAY  02
+                               ---------------------------------------------------
+
+*CONDITIONAL STATEMENTS Class Practice Questions*
+------------------------------------------------------------------------------------------
+*1. Online Shopping Discount System*
+An online shopping application calculates discounts based on the customer's purchase amount. If the purchase amount is above ₹10,000, the customer receives a 20% discount. If it is between ₹5,000 and ₹10,000, the discount is 10%. If it is between ₹2,000 and ₹5,000, the discount is 5%. Otherwise, no discount is provided.
+Write a program to calculate the discount amount and final bill.
+
+
+total_purchase_amount=int(input())
+if total_purchase_amount>10000:
+    discount=total_purchase_amount*0.20
+elif total_purchase_amount>=5000:
+    discount=total_purchase_amount*0.10
+elif total_purchase_amount>=2000:
+    discount=total_purchase_amount*0.05
+else:
+    discount=0
+bill=total_purchase_amount-discount
+print("Discount Amount:",f"{discount:.2f}")
+print("Final Bill:",f"{bill:.2f}")
+
+------------------------------------------------------------------------------------------
+*2. Student Grade Calculation*
+A college evaluates students based on their total marks in five subjects. The grading system is:
+90–100: Grade A
+80–89: Grade B
+70–79: Grade C
+60–69: Grade D
+50–59: Grade E
+Below 50: Fail
+Write a program to calculate the total, average, and grade of a student.
+
+
+mark1=int(input())
+mark2=int(input())
+mark3=int(input())
+mark4=int(input())
+mark5=int(input())
+Total_Marks=(mark1+mark2+mark3+mark4+mark5)
+print("Total Marks:",Total_Marks)
+Average_Marks=(Total_Marks/5)
+print(f"Average Marks: {Average_Marks:.2f}")
+if Average_Marks>=90:
+    print("Grade: A")
+elif Average_Marks>=80:
+    print("Grade: B")
+elif Average_Marks>=70:
+    print("Grade: C")
+elif Average_Marks>=60:
+    print("Grade: D")
+elif Average_Marks>=50:
+    print("Grade: E")
+else:
+    print("Grade: Fail")
+------------------------------------------------------------------------------------------
+
+*3. ATM Withdrawal System*
+An ATM allows customers to withdraw money based on the following conditions:
+The withdrawal amount must be greater than zero.
+The amount must be a multiple of 100.
+The account balance must be sufficient.
+A minimum balance of ₹1,000 must remain after withdrawal.
+Write a program to validate the withdrawal and display the remaining balance or an appropriate error message.
+
+
+balance=int(input())
+wamount=int(input())
+if wamount <= 0:
+  print("Invalid withdrawal amount")
+elif wamount % 100 !=0:
+  print("Withdrawal amount must be a multiple of 100")
+elif wamount > balance:
+  print("Insufficient balance")
+elif balance - wamount < 1000:
+  print("Minimum balance of Rs. 1000 must be maintained")
+else:
+  balance=balance - wamount
+    
+  print("Remaining Balance:", balance)
+
+
+------------------------------------------------------------------------------------------
+
+*4. Electricity Bill Calculation*
+An electricity board calculates the bill based on the number of units consumed:
+First 100 units: ₹2 per unit.
+101–200 units: ₹3 per unit.
+201–300 units: ₹5 per unit.
+Above 300 units: ₹7 per unit.
+Write a program to calculate the electricity bill based on the units consumed.
+
+
+units=int(input())
+if units<=100:
+    bill=(units*2)
+elif units<=200:
+    bill=(100*2)+(units-100)*3
+elif units<=300:
+    bill=(100*2)+(100*3)+(units-200)*5
+else:
+    bill=(100*2)+(100*3)+(100*5)+(units-300)*7
+print("Electricity Bill: Rs.",bill)
+------------------------------------------------------------------------------------------
+
+
+*5. Employee Bonus Calculation*
+A company provides bonuses based on employee experience:
+More than 10 years: 20% bonus.
+6–10 years: 15% bonus.
+3–5 years: 10% bonus.
+Less than 3 years: 5% bonus.
+Write a program to calculate the employee's bonus and final salary.
+
+
+salary=int(input())
+experience=int(input())
+if experience >10:
+  Bonus=salary*0.20
+elif experience >=6:
+  Bonus=salary*0.15
+elif experience >=3:
+  Bonus=salary*0.10
+else:
+  Bonus=salary*0.05
+Final_Salary=salary+Bonus
+print("Bonus: Rs.",Bonus)
+print("Final Salary: Rs.",Final_Salary)
+------------------------------------------------------------------------------------------
+6.Movie Ticket Booking
+A cinema provides ticket discounts based on the customer's age.
+
+The discount percentages are given below:
+
+Below 12 years: 50% discount.
+12–25 years: 20% discount.
+26–59 years: No discount.
+60 years and above: 30% discount.
+Write a Python program to calculate the discount amount and final ticket price based on the customer's age and ticket cost.
+
+customer_age=int(input())
+tprice=float(input())
+if customer_age<12:
+    discount=tprice*0.50
+elif customer_age<=25:
+    discount=tprice*0.20
+elif customer_age<=59:
+    discount=0.0
+else:
+    discount=tprice*0.3
+final_price=tprice-discount
+print("Discount: Rs.",discount)
+print("Final Ticket Price: Rs.",final_price)
+------------------------------------------------------------------------------------------------
+7.Leap Year Identification
+A calendar application needs to identify whether a given year is a leap year.
+A year is considered a leap year if:
+
+It is divisible by 400, OR
+It is divisible by 4 but not divisible by 100.
+Write a Python program to determine whether the given year is a leap year or not.
+
+year=int(input())
+if year%400==0 or (year%4==0 and year%100!=0):
+  print("Leap Year")
+else:
+  print("Not a Leap Year")
+----------------------------------------------------------------------------------------------------
+8.Traffic Signal Management
+A traffic management system receives a signal color as input and displays the appropriate instruction to the vehicles.
+
+The traffic signal instructions are given below:
+
+Red: Vehicles must stop.
+Yellow: Vehicles must get ready.
+Green: Vehicles can move.
+Any other input: Invalid signal.
+Write a Python program to display the appropriate instruction based on the given traffic signal color.
+
+color=str(input())
+if color=='Red':
+  print("Stop")
+elif color=='Yellow':
+  print(" Get Ready")
+elif color=='Green':
+  print("Go")
+else:
+  print("Invalid signal")
+-------------------------------------------------------------------------------------------------------
+9.Employee Attendance Eligibility
+A company determines an employee's attendance status based on the percentage of attendance.
+
+The attendance categories are given below:
+
+95%–100%: Excellent Attendance.
+85%–94%: Good Attendance.
+75%–84%: Eligible for Examination.
+Below 75%: Not Eligible.
+Write a Python program to calculate the attendance percentage and display the corresponding attendance status.
+
+total=int(input())
+present=int(input())
+per=(present/total)*100
+print(f"Attendance Percentage: { per:.2f}%")
+if per>=95:
+  print("Excellent Attendance")
+elif per>=85:
+  print("Good Attendance")
+elif per>=75:
+  print("Eligible for Examination")
+else:
+  print("Not Eligible")
+----------------------------------------------------------------------------------------------------
+10.A bank provides different annual interest rates based on the deposit amount.
+
+d = int(input())
+
+if d > 500000:
+  r = 0.08
+elif d >= 200000:
+  r = 0.06
+elif d >= 50000:
+  r = 0.04
+else:
+  r = 0.02
+  
+i = d * r
+a = d + i
+
+print(f"Annual Interest: Rs. {i:.2f}")
+print(f"Maturity Amount: Rs. {a:.2f}")
+
+-------------------------------------------------------------------------------------------------------------
+11.A mathematical application receives an integer from the user. Write a Python program to classify the given number based on the following conditions
+
+n = int(input())
+
+if n == 0:
+    print("Zero")
+
+elif n > 0:
+    print("Positive")
+
+else:
+    print("Negative")
+
+if n % 2 == 0:
+  print("Even")
+else:
+  print("Odd")
+------------------------------------------------------------------------------------------
+12.A smart water tank monitoring system displays the tank status based on the percentage of water available. Write a Python program to identify and display the current water level status according to the following conditions
+
+t=int(input())
+if t == 0:
+  print("Empty Tank")
+elif t < 25:
+  print("Low Water")
+elif t < 75:
+  print("Medium Water")
+elif t < 99:
+  print("High Water")
+else:
+  print("Tank Full")
+---------------------------------------------------------------------------------------------
+13.A telecom company offers three mobile recharge plans with different prices, daily data limits, and validity periods. Write a Python program that accepts the plan number from the user and displays the corresponding plan details.
+
+n = int(input())
+if n == 1:
+  print("Plan Price: Rs. 199")
+  print("Daily Data: 1 GB/day")
+  print("Validity: 28 days")
+elif n == 2:
+  print("Plan Price: Rs. 299")
+  print("Daily Data: 2 GB/day")
+  print("Validity: 28 days")
+elif n == 3:
+  print("Plan Price: Rs. 499")
+  print("Daily Data: 3 GB/day")
+  print("Validity: 56 days")
+else:
+  print("Invalid Plan")
+-------------------------------------------------------------------------------------
+14.A parking facility charges customers based on the number of hours a vehicle is parked. Write a Python program to calculate the total parking fee according to the following pricing structure
+
+ = int(input())
+
+if n <= 2:
+  fee = n * 30
+elif n <= 5:
+  fee = (2 * 30) + (n - 2) * 50
+else:
+  fee = (2 * 30) + (3 * 50) + (n - 5) * 40
+
+print(f"Parking Fee: Rs. {fee}")
+----------------------------------------------------------------------------------------------------------------
+15.An insurance company provides policies based on the customer's age. Write a Python program to check whether a customer is eligible for an insurance policy and display the applicable premium amount according to the following conditions
+
+age = int(input())
+
+if age < 18:
+    print("Not Eligible")
+elif age <= 30:
+    print("Premium: Rs. 5000")
+elif age <= 45:
+    print("Premium: Rs. 7000")
+elif age <= 60:
+    print("Premium: Rs. 10000")
+else:
+    print("Not Eligible")
+------------------------------------------------------------------------------------------------
+
